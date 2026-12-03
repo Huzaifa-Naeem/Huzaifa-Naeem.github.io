@@ -17,7 +17,7 @@
   $flow: map-get($susy-defaults, flow),
   $key: from
 ) {
-  $return: if($flow == rtl, (from: right, to: left), (from: left, to: right));
+  $return: if(sass($flow == rtl): (from: right, to: left); else: (from: left, to: right));
   @return map-get($return, $key);
 }
 

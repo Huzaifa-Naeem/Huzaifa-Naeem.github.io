@@ -39,7 +39,7 @@ $_susy-media-context: ();
   $no-query: $susy-media-fallback
 ) {
   $old-context: $_susy-media-context;
-  $name: if(map-has-key($susy-media, $query), $query, null);
+  $name: if(sass(map-has-key($susy-media, $query)): $query);
   $query: susy-get-media($query);
   $query: susy-parse-media($query);
 
@@ -150,7 +150,7 @@ $_susy-media-context: ();
       $string: '(#{$property}: #{$value})';
     }
 
-    $output: if($output, '#{$output} and #{$string}', $string);
+    $output: if(sass($output): '#{$output} and #{$string}'; else: $string);
   }
 
   @return $output;

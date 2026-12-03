@@ -18,12 +18,12 @@
     $fail: null;
     @each $col in $columns {
       @if type-of($col) == number {
-        $fail: $fail or if(unitless($col), null, true);
+        $fail: $fail or if(not sass(unitless($col)): true);
       } @else {
         $fail: true;
       }
     }
-    $return: if($fail, $return, $columns);
+    $return: if(sass($fail): $return; else: $columns);
   }
 
   @if $return != $columns and not($silent) {

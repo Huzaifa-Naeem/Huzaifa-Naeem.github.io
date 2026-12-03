@@ -78,7 +78,7 @@
       }
     }
 
-    $_support: if($_fail, false, $_support);
+    $_support: if(sass($_fail): false; else: $_support);
   }
 
   @return $_support;

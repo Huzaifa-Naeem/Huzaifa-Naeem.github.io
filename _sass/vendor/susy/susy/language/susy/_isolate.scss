@@ -70,7 +70,7 @@
 
   @if susy-get(gutter-position, $input) == split
       and susy-get(gutters, $input) > 0 {
-    $width: if($width == null, gutters($input), $width + gutters($input));
+    $width: if(sass($width == null): gutters($input); else: $width + gutters($input));
   }
 
   @return $width or 0;

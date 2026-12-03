@@ -66,7 +66,7 @@
   $output: (
     flow: susy-get(flow, $context),
     last-flow: susy-get(last-flow, $context),
-    margin: if(is-split($context), null, 0),
+    margin: if(not sass(is-split($context)): 0),
   );
 
   @include float-last($output...);
@@ -93,14 +93,14 @@
     $location: susy-get(location, $span);
     $n: susy-get(span, $span);
 
-    $number: if(type-of($location) == number, true, false);
-    $index: if($number and unitless($location), true, false);
+    $number: if(sass(type-of($location) == number): true; else: false);
+    $index: if(sass($number and unitless($location)): true; else: false);
 
     @if $n == $count {
       $edge: full;
     } @else if $location and $n and $index {
       @if $location == 1 {
-        $edge: if($n == $count, full, first);
+        $edge: if(sass($n == $count): full; else: first);
       } @else if $location + $n - 1 == $count {
         $edge: last;
       }
@@ -108,7 +108,7 @@
   }
 
   @if $edge == alpha or $edge == omega {
-    $edge: if($edge == alpha, first, last);
+    $edge: if(sass($edge == alpha): first; else: last);
   }
 
   @return $edge;

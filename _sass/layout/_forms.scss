@@ -1,3 +1,5 @@
+@use "sass:color";
+
 /* ==========================================================================
    Forms
    ========================================================================== */
@@ -382,7 +384,7 @@ select:focus {
   color: #000;
   border-width: 2px !important;
   border-style: solid !important;
-  border-color: lighten(#000,50);
+  border-color: color.adjust(#000,$lightness: 50%, $space: hsl);
   border-radius: $border-radius;
 }
 

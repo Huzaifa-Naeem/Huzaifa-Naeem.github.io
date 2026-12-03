@@ -15,7 +15,7 @@
 
   @if is-inside($span) {
     $gutter: gutter($span);
-    $width: if($gutter and comparable($width, $gutter), $width + $gutter, $width);
+    $width: if(sass($gutter and comparable($width, $gutter)): $width + $gutter; else: $width);
   }
 
   @include susy-inspect(prefix, $inspect);
@@ -36,7 +36,7 @@
 
   @if is-inside($span) {
     $gutter: gutter($span);
-    $width: if($gutter and comparable($width, $gutter), $width + $gutter, $width);
+    $width: if(sass($gutter and comparable($width, $gutter)): $width + $gutter; else: $width);
   }
 
   @include susy-inspect(suffix, $inspect);

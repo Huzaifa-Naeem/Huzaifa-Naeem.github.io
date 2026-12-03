@@ -47,7 +47,7 @@
 // Shortcut for vertical bleed.
 // - $bleed  : <span>
 @mixin bleed-y(
-  $bleed: if(function-exists(rhythm), rhythm(1), 1em)
+  $bleed: if(sass(function-exists(rhythm)): rhythm(1); else: 1em)
 ) {
   $bleed  : parse-span($bleed);
   $trbl   : susy-get(span, $bleed);
@@ -95,8 +95,8 @@
 
       @if is-inside($this) {
         $gutter: gutter($this);
-        $join: if($gutter and comparable($padding, $gutter), true, false);
-        $padding-x: if($join and $padding > 0, $padding + $gutter, $padding);
+        $join: if(sass($gutter and comparable($padding, $gutter)): true; else: false);
+        $padding-x: if(sass($join and $padding > 0): $padding + $gutter; else: $padding);
       }
     }
 
@@ -134,7 +134,7 @@
   }
 
   @each $prop, $value in $output {
-    $output: if($value == 0, map-merge($output, ($prop: null)), $output);
+    $output: if(sass($value == 0): map-merge($output, ($prop: null)); else: $output);
   }
 
   @return bleed-shorthand($output);
@@ -165,8 +165,8 @@
   );
 
   @each $name, $map in $props {
-    $four: if(length(map-keys($map)) == 4, true, false);
-    $null: if(index(map-values($map), null), true, false);
+    $four: if(sass(length(map-keys($map)) == 4): true; else: false);
+    $null: if(sass(index(map-values($map), null)): true; else: false);
 
     @if $four and not($null) {
       $top: map-get($map, '#{$name}-top');
@@ -174,11 +174,11 @@
       $bottom: map-get($map, '#{$name}-bottom');
       $left: map-get($map, '#{$name}-left');
 
-      $tb: if($top == $bottom, $top, null);
-      $rl: if($right == $left, $right, null);
-      $all: if($tb == $rl, $tb, null);
+      $tb: if(sass($top == $bottom): $top);
+      $rl: if(sass($right == $left): $right);
+      $all: if(sass($tb == $rl): $tb);
 
-      $new: if($all, $all, null);
+      $new: if(sass($all): $all);
 
       @if not($new) {
         @if $tb and $rl {

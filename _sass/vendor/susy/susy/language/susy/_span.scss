@@ -16,8 +16,8 @@
   $clear: susy-get(clear, $span);
 
   $box: susy-get(box-sizing, $span);
-  $content-box: if(susy-get(global-box-sizing) != 'border-box', true, false);
-  $box: $box or if(is-inside($span) and $content-box, border-box, null);
+  $content-box: if(sass(susy-get(global-box-sizing) != 'border-box'): true; else: false);
+  $box: $box or if(sass(is-inside($span) and $content-box): border-box);
 
   @if $clear == break {
     @include break;
@@ -53,8 +53,8 @@
 @function span-math(
   $span
 ) {
-  $nest             : if(susy-get(role, $span) == nest, true, false);
-  $split-nest       : if(is-split($span) and $nest, true, false);
+  $nest             : if(sass(susy-get(role, $span) == nest): true; else: false);
+  $split-nest       : if(sass(is-split($span) and $nest): true; else: false);
   $edge             : get-edge($span);
   $location         : get-location($span);
 
@@ -66,7 +66,7 @@
 
   // calculate widths
   $spread: index(map-values($span), spread);
-  $span: if($split-nest and not($spread), map-merge($span, (spread: wide)), $span);
+  $span: if(sass($split-nest and not($spread)): map-merge($span, (spread: wide)); else: $span);
   $width: get-span-width($span);
   $gutters: get-gutters($span);
 
@@ -139,14 +139,14 @@
   @if $n == 'full' {
     $pos: susy-get(gutter-position, $span);
     $role: susy-get(role, $span);
-    $n: if($pos == split and $role != nest, susy-count($columns), 100%);
+    $n: if(sass($pos == split and $role != nest): susy-count($columns); else: 100%);
   }
 
   @if type-of($n) != number {
     @warn "(#{type-of($n)}) #{$n} is not a valid span.";
   } @else if unitless($n) {
-    $context: susy-sum($columns, $gutters, if(is-split($span), wide, narrow));
-    $spread: if(is-inside($span), $spread or wide, $spread);
+    $context: susy-sum($columns, $gutters, if(sass(is-split($span)): wide; else: narrow));
+    $spread: if(sass(is-inside($span)): $spread or wide; else: $spread);
     $span-sum: susy($n, $location, $columns, $gutters, $spread);
 
     $_math: susy-get(math, $span);

@@ -19,7 +19,7 @@
   $to: to($flow);
 
   $output: (
-    float: if($last-flow == to, $to, null),
+    float: if(sass($last-flow == to): $to),
     margin-#{$to}: $margin,
   );
 

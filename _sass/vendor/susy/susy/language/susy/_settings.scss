@@ -4,6 +4,8 @@
 // Susy Language Defaults
 // ----------------------
 // - PRIVATE
+@use "sass:math";
+
 @include susy-defaults((
   container: auto,
   math: fluid,
@@ -85,16 +87,16 @@ $susy-keywords: (
     $_gutters: nth($short, 1);
   } @else {
     $_columns: (columns: nth($short, 1));
-    $_gutters: if(length($short) > 1, nth($short, 2), $_gutters);
+    $_gutters: if(sass(length($short) > 1): nth($short, 2); else: $_gutters);
   }
 
   @if type-of($_gutters) == list and length($_gutters) > 0 {
     $_gutters: (
-      gutters: nth($_gutters, 2) / nth($_gutters, 1),
+      gutters: math.div(nth($_gutters, 2), nth($_gutters, 1)),
       column-width: nth($_gutters, 1),
     );
   } @else {
-    $_gutters: if($_gutters, (gutters: $_gutters), ());
+    $_gutters: if(sass($_gutters): (gutters: $_gutters); else: ());
   }
 
   $_return: map-merge($_return, $_columns);
@@ -126,7 +128,7 @@ $susy-keywords: (
       }
     }
 
-    $_layout: if(length($_layout) > 0, parse-layout($_layout), $_layout);
+    $_layout: if(sass(length($_layout) > 0): parse-layout($_layout); else: $_layout);
   }
 
   @return map-merge($_return, $_layout);
@@ -172,7 +174,7 @@ $susy-keywords: (
     }
 
     @if length($_span) > 0 {
-      $_span: if(length($_span) == 1, nth($_span, 1), $_span);
+      $_span: if(sass(length($_span) == 1): nth($_span, 1); else: $_span);
       $_return: map-merge($_return, ($key: $_span));
     }
 
@@ -204,9 +206,9 @@ $susy-keywords: (
     }
 
     $_context: parse-grid($_context);
-    $_new: if(length($_new) == 0, null, $_new);
-    $_new: if(length($_new) == 1, nth($_new, 1), $_new);
-    $_new: (gutter-override: if($_new != $_span, $_new, $_span));
+    $_new: if(not sass(length($_new) == 0): $_new);
+    $_new: if(sass(length($_new) == 1): nth($_new, 1); else: $_new);
+    $_new: (gutter-override: if(sass($_new != $_span): $_new; else: $_span));
 
     $_gutters: map-merge($_gutters, $_new);
     $_gutters: map-merge($_gutters, $_context);

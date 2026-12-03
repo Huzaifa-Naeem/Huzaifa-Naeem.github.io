@@ -24,7 +24,7 @@
 
   $output: (
     width: $width,
-    float: if($float == to, $to, null) or if($float == from, $from, null),
+    float: if(sass($float == to): $to) or if(sass($float == from): $from),
     margin-#{$from}: $margin-before,
     margin-#{$to}: $margin-after,
     padding-#{$from}: $padding-before,

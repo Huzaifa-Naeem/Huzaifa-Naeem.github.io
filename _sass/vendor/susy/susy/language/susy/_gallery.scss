@@ -48,7 +48,7 @@
   }
 
   $box          : susy-get(box-sizing, $span);
-  $global-box   : if(susy-get(global-box-sizing) == 'border-box', true, false);
+  $global-box   : if(sass(susy-get(global-box-sizing) == 'border-box'): true; else: false);
 
   @include susy-inspect(gallery, $inspect);
 
@@ -67,7 +67,7 @@
     &:nth-#{$selector}(#{$nth}) {
       // Individual Prep
       $output: (
-        width             : if($symmetrical, null, get-span-width($span)),
+        width             : if(not sass($symmetrical): get-span-width($span)),
         float             : null,
         margin-before     : get-isolation($span),
         margin-after      : -100%,
@@ -88,7 +88,7 @@
 
       // Individual Location Increment
       $location: get-location($span) + $n;
-      $location: if($location > $context, 1, $location);
+      $location: if(sass($location > $context): 1; else: $location);
       $span: map-merge($span, (location: $location));
     }
   }
