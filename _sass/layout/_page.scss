@@ -2,234 +2,234 @@
    SINGLE PAGE/POST
    ========================================================================== */
 
-#main {
-  @include container;
-  @include clearfix;
-  margin-top: 2em;
-  padding-left: 1em;
-  padding-right: 1em;
-  animation: intro 0.3s both;
-  animation-delay: 0.35s;
+#main { // Styles the main content area (the element with id "main")
+  @include container; // Applies the grid container mixin, which centers the content and constrains it
+  @include clearfix; // Makes this element wrap around any floated children
+  margin-top: 2em; // Adds space above the main area
+  padding-left: 1em; // Adds inner space on the left
+  padding-right: 1em; // Adds inner space on the right
+  animation: intro 0.3s both; // Plays the "intro" animation over 0.3s, holding its start and end states
+  animation-delay: 0.35s; // Waits 0.35s before the animation starts
 
-  @include breakpoint($x-large) {
-    max-width: $x-large;
+  @include breakpoint($x-large) { // Applies only on screens at the extra-large breakpoint and up
+    max-width: $x-large; // Stops the content from growing wider than the extra-large size
   }
 }
 
-.page {
-  @include breakpoint($large) {
-    @include span(10 of 12 last);
-    @include prefix(0.5 of 12);
-    @include suffix(2 of 12);
+.page { // Styles a single page or post
+  @include breakpoint($large) { // Applies only on large screens and up
+    @include span(10 of 12 last); // Makes the page 10 of 12 grid columns wide, as the last item in its row
+    @include prefix(0.5 of 12); // Adds empty space half a column wide before the content
+    @include suffix(2 of 12); // Adds empty space two columns wide after the content
   }
 
-  .page__inner-wrap {
-    @include full();
+  .page__inner-wrap { // Styles the inner wrapper of the page
+    @include full(); // Makes the wrapper span the full width of its parent
 
     .page__content,
     .page__meta,
-    .page__share {
-      @include full();
+    .page__share { // Targets the content, meta information and share buttons together
+      @include full(); // Makes each of them span the full width
     }
   }
 }
 
-.page__title {
-  margin-top: 0;
-  line-height: 1;
+.page__title { // Styles the page title
+  margin-top: 0; // Removes the space above the title
+  line-height: 1; // Sets tight line spacing, equal to the font size
 
-  & + .page__meta {
-    margin-top: -0.5em;
+  & + .page__meta { // Targets meta information that comes immediately after the title
+    margin-top: -0.5em; // Pulls it up closer to the title
   }
 }
 
-.page__lead {
-  font-family: $global-font-family;
-  font-size: $type-size-4;
+.page__lead { // Styles the lead (introductory) text
+  font-family: $global-font-family; // Uses the site's main font
+  font-size: $type-size-4; // Uses size 4 from the theme's type scale
 }
 
-.page__content {
+.page__content { // Styles the body of the page or post
 
-  h2 {
-    padding-bottom: 0.5em;
-    border-bottom: 1px solid var(--global-border-color);
+  h2 { // Styles second-level headings
+    padding-bottom: 0.5em; // Adds space between the heading text and its underline
+    border-bottom: 1px solid var(--global-border-color); // Draws a thin line under the heading in the theme's border color
   }
 
-  p, li, dl {
-    font-size: 1em;
+  p, li, dl { // Targets paragraphs, list items and description lists
+    font-size: 1em; // Keeps their text the same size as the parent's
   }
 
   /* paragraph indents */
-  p {
-    margin: 0 0 $indent-var;
+  p { // Styles paragraphs
+    margin: 0 0 $indent-var; // Removes top and side margins and sets the bottom margin to the indent size
 
     /* sibling indentation*/
-    @if $paragraph-indent == true {
-      & + p {
-        text-indent: $indent-var;
-        margin-top: -($indent-var);
+    @if $paragraph-indent == true { // Includes the rules below only if paragraph indenting is turned on
+      & + p { // Targets a paragraph that directly follows another paragraph
+        text-indent: $indent-var; // Indents its first line
+        margin-top: -($indent-var); // Pulls it up to cancel the gap left by the paragraph above
       }
     }
   }
 
-  a {
-    text-decoration: underline;
+  a { // Styles links in the content
+    text-decoration: underline; // Underlines links
 
-    &:hover {
-      text-decoration: underline;
+    &:hover { // Applies while the pointer is over a link
+      text-decoration: underline; // Keeps the underline on hover
 
-      img {
-        box-shadow: 0 0 10px rgba(#000, 0.25);
+      img { // Targets an image inside a hovered link
+        box-shadow: 0 0 10px rgba(#000, 0.25); // Adds a soft, 25% black glow around the image
       }
     }
   }
 
-  dt {
-    margin-top: 1em;
-    font-family: $sans-serif;
-    font-weight: bold;
+  dt { // Styles terms in a description list
+    margin-top: 1em; // Adds space above each term
+    font-family: $sans-serif; // Uses the sans-serif font
+    font-weight: bold; // Makes the term bold
   }
 
-  dd {
-    margin-left: 1em;
-    font-family: $sans-serif;
-    font-size: $type-size-6;
+  dd { // Styles descriptions in a description list
+    margin-left: 1em; // Indents the description from the left
+    font-family: $sans-serif; // Uses the sans-serif font
+    font-size: $type-size-6; // Uses size 6 from the type scale
   }
 
-  .small {
-    font-size: $type-size-6;
+  .small { // Styles elements with the "small" class
+    font-size: $type-size-6; // Uses size 6 from the type scale
   }
 
   /* blockquote citations */
-  blockquote + .small {
-    margin-top: -1.5em;
-    padding-left: 1.25rem;
+  blockquote + .small { // Targets small text directly after a blockquote, such as a citation
+    margin-top: -1.5em; // Pulls it up closer to the quote
+    padding-left: 1.25rem; // Indents it from the left
   }
 }
 
 .page__content,
-.archive {
-  :is(h1, h2, h3, h4, h5, h6)[id] {
-    scroll-margin-block-start: $masthead-height;
+.archive { // Applies to both page content and archive listings
+  :is(h1, h2, h3, h4, h5, h6)[id] { // Targets any heading level that has an id
+    scroll-margin-block-start: $masthead-height; // When jumping to the heading, leaves room above it equal to the masthead height
 
-    > a[href^="#"]:empty {
-      display: inline-block;
-      margin-inline-end: 0.35em;
-      padding-inline: 0.2em;
-      font-size: 0.8em;
-      text-decoration: none;
+    > a[href^="#"]:empty { // Targets an empty in-page link that is a direct child of the heading
+      display: inline-block; // Lets the link sit in the text line while accepting spacing
+      margin-inline-end: 0.35em; // Adds space after the link
+      padding-inline: 0.2em; // Adds a little inner space on both sides
+      font-size: 0.8em; // Makes the icon smaller than the heading text
+      text-decoration: none; // Removes the underline
 
-      &.heading-permalink {
-        margin-inline: 0.35em 0;
+      &.heading-permalink { // Applies when the link also has the "heading-permalink" class
+        margin-inline: 0.35em 0; // Adds space before the link and none after it
       }
 
-      &::before {
-        font: var(--fa-font-solid);
-        content: "\f0c1";
-        content: "\f0c1" / "Permalink";
+      &::before { // Creates generated content inside the empty link
+        font: var(--fa-font-solid); // Uses the Font Awesome solid icon font
+        content: "\f0c1"; // Shows the chain-link icon (fallback for browsers without the next line's syntax)
+        content: "\f0c1" / "Permalink"; // Shows the same icon with "Permalink" as its text for screen readers
       }
 
-      &:focus-visible {
-        outline: 2px solid currentColor;
-        outline-offset: 2px;
+      &:focus-visible { // Applies when the link has visible focus, such as from keyboard navigation
+        outline: 2px solid currentColor; // Draws a 2px outline in the current text color
+        outline-offset: 2px; // Leaves a 2px gap between the link and the outline
       }
     }
 
-    @media (hover: hover) {
-      > a[href^="#"]:empty {
-        opacity: 0;
-        transition: opacity 0.2s ease-in-out;
+    @media (hover: hover) { // Applies only on devices that can hover, such as those with a mouse
+      > a[href^="#"]:empty { // Targets the heading's permalink icon
+        opacity: 0; // Hides the icon by making it fully transparent
+        transition: opacity 0.2s ease-in-out; // Fades it smoothly over 0.2s when opacity changes
       }
 
       &:hover > a[href^="#"]:empty,
-      > a[href^="#"]:empty:focus-visible {
-        opacity: 1;
+      > a[href^="#"]:empty:focus-visible { // Applies when the heading is hovered or the icon has keyboard focus
+        opacity: 1; // Makes the icon fully visible
       }
     }
   }
 }
 
-.page__hero {
-  position: relative;
-  margin-bottom: 2em;
-  @include clearfix;
-  animation: intro 0.3s both;
-  animation-delay: 0.25s;
+.page__hero { // Styles the hero (large header image) area
+  position: relative; // Lets child elements, such as the caption, be positioned against it
+  margin-bottom: 2em; // Adds space below the hero
+  @include clearfix; // Makes the hero wrap around any floated children
+  animation: intro 0.3s both; // Plays the "intro" animation over 0.3s, holding its start and end states
+  animation-delay: 0.25s; // Waits 0.25s before the animation starts
 
-  &--overlay {
-    position: relative;
-    margin-bottom: 2em;
-    padding: 3em 0;
-    @include clearfix;
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center;
-    animation: intro 0.3s both;
-    animation-delay: 0.25s;
+  &--overlay { // Styles .page__hero--overlay, where text sits on top of the background image
+    position: relative; // Lets child elements be positioned against it
+    margin-bottom: 2em; // Adds space below the hero
+    padding: 3em 0; // Adds inner space above and below, none at the sides
+    @include clearfix; // Makes the hero wrap around any floated children
+    background-size: cover; // Scales the background image to fill the area, cropping if needed
+    background-repeat: no-repeat; // Stops the background image from tiling
+    background-position: center; // Centers the background image
+    animation: intro 0.3s both; // Plays the "intro" animation over 0.3s, holding its start and end states
+    animation-delay: 0.25s; // Waits 0.25s before the animation starts
 
-    a {
-      color: #fff;
+    a { // Styles links on the overlay
+      color: #fff; // Makes them white
     }
 
-    .wrapper {
-      padding-left: 1em;
-      padding-right: 1em;
+    .wrapper { // Styles the wrapper around the overlay text
+      padding-left: 1em; // Adds inner space on the left
+      padding-right: 1em; // Adds inner space on the right
 
-      @include breakpoint($x-large) {
-        max-width: $x-large;
+      @include breakpoint($x-large) { // Applies only on extra-large screens and up
+        max-width: $x-large; // Limits the wrapper's width
       }
     }
 
     .page__title,
     .page__meta,
     .page__lead,
-    .btn {
-      color: #fff;
-      text-shadow: 1px 1px 4px rgba(#000, 0.5);
+    .btn { // Targets the title, meta information, lead text and buttons on the overlay
+      color: #fff; // Makes the text white
+      text-shadow: 1px 1px 4px rgba(#000, 0.5); // Adds a soft, half-transparent black shadow to keep text readable
     }
 
-    .page__lead {
-      max-width: $medium;
+    .page__lead { // Styles the lead text on the overlay
+      max-width: $medium; // Limits its width to the medium size
     }
 
-    .page__title {
-      font-size: $type-size-2;
+    .page__title { // Styles the title on the overlay
+      font-size: $type-size-2; // Uses size 2 from the type scale
 
-      @include breakpoint($small) {
-        font-size: $type-size-1;
+      @include breakpoint($small) { // Applies on small screens and up
+        font-size: $type-size-1; // Switches to size 1 from the type scale, normally larger
       }
     }
   }
 }
 
-.page__hero-image {
-  width: 100%;
-  height: auto;
-  -ms-interpolation-mode: bicubic;
+.page__hero-image { // Styles the hero image
+  width: 100%; // Stretches the image to the full width of its container
+  height: auto; // Keeps the image's proportions
+  -ms-interpolation-mode: bicubic; // Improves image scaling quality in old Internet Explorer
 }
 
-.page__hero-caption {
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  margin: 0 auto;
-  padding: 2px 5px;
-  color: #fff;
-  font-family: $caption-font-family;
-  font-size: $type-size-7;
-  background: #000;
-  text-align: right;
-  z-index: 5;
-  opacity: 0.5;
-  border-radius: $border-radius 0 $border-radius 0;
+.page__hero-caption { // Styles the caption on the hero image
+  position: absolute; // Positions the caption relative to the hero area
+  bottom: 0; // Places it at the bottom
+  right: 0; // Places it at the right
+  margin: 0 auto; // Sets no top or bottom margin and automatic side margins
+  padding: 2px 5px; // Adds 2px of space above and below, 5px at the sides
+  color: #fff; // Makes the text white
+  font-family: $caption-font-family; // Uses the caption font
+  font-size: $type-size-7; // Uses size 7 from the type scale
+  background: #000; // Gives the caption a black background
+  text-align: right; // Aligns the text to the right
+  z-index: 5; // Stacks the caption above elements with a lower z-index
+  opacity: 0.5; // Makes the whole caption, text included, half transparent
+  border-radius: $border-radius 0 $border-radius 0; // Rounds only the top-left and bottom-right corners
 
-  @include breakpoint($large) {
-    padding: 5px 10px;
+  @include breakpoint($large) { // Applies only on large screens and up
+    padding: 5px 10px; // Gives the caption more inner space
   }
 
-  a {
-    color: #fff;
-    text-decoration: none;
+  a { // Styles links in the caption
+    color: #fff; // Makes them white
+    text-decoration: none; // Removes the underline
   }
 }
 
@@ -237,29 +237,29 @@
    Social sharing
    ========================================================================== */
 
-.page__share {
-  margin-top: 2em;
-  padding-top: 1em;
-  border-top: 1px solid var(--global-border-color);
+.page__share { // Styles the social sharing section
+  margin-top: 2em; // Adds space above the section
+  padding-top: 1em; // Adds space between the top border and the content
+  border-top: 1px solid var(--global-border-color); // Draws a thin dividing line above the section
 
-  @include breakpoint(max-width $small) {
-    .btn span {
-      border: 0;
-      clip: rect(0 0 0 0);
-      height: 1px;
-      margin: -1px;
-      overflow: hidden;
-      padding: 0;
-      position: absolute;
-      width: 1px;
+  @include breakpoint(max-width $small) { // Applies only on screens up to the small breakpoint
+    .btn span { // Targets the text labels inside share buttons, hiding them visually but not from screen readers
+      border: 0; // Removes any border
+      clip: rect(0 0 0 0); // Clips the label so none of it shows
+      height: 1px; // Shrinks the label to 1px high
+      margin: -1px; // Offsets the 1px size so it takes no visible space
+      overflow: hidden; // Hides anything that spills outside the 1px box
+      padding: 0; // Removes inner space
+      position: absolute; // Takes the label out of the normal layout
+      width: 1px; // Shrinks the label to 1px wide
     }
   }
 }
 
-.page__share-title {
-  margin-bottom: 10px;
-  font-size: $type-size-6;
-  text-transform: uppercase;
+.page__share-title { // Styles the heading of the share section
+  margin-bottom: 10px; // Adds space below the heading
+  font-size: $type-size-6; // Uses size 6 from the type scale
+  text-transform: uppercase; // Displays the text in capitals
 }
 
 
@@ -267,25 +267,25 @@
    Page meta
    ========================================================================== */
 
-.page__meta {
-  margin-top: 2em;
-  color: var(--global-text-color-light);
-  font-family: $sans-serif;
-  font-size: $type-size-6;
+.page__meta { // Styles meta information, such as date or reading time
+  margin-top: 2em; // Adds space above it
+  color: var(--global-text-color-light); // Uses the theme's lighter text color
+  font-family: $sans-serif; // Uses the sans-serif font
+  font-size: $type-size-6; // Uses size 6 from the type scale
 
-  p {
-    margin: 0;
+  p { // Styles paragraphs inside the meta area
+    margin: 0; // Removes their margins
   }
 
-  a {
-    color: inherit;
+  a { // Styles links inside the meta area
+    color: inherit; // Makes links the same color as the surrounding text
   }
 }
 
-.page__meta-title {
-  margin-bottom: 10px;
-  font-size: $type-size-6;
-  text-transform: uppercase;
+.page__meta-title { // Styles the heading of a meta section
+  margin-bottom: 10px; // Adds space below the heading
+  font-size: $type-size-6; // Uses size 6 from the type scale
+  text-transform: uppercase; // Displays the text in capitals
 }
 
 
@@ -293,28 +293,28 @@
    Page taxonomy
    ========================================================================== */
 
-.page__taxonomy {
-  .sep {
-    display: none;
+.page__taxonomy { // Styles the tags and categories area
+  .sep { // Targets separators between items
+    display: none; // Hides the separators
   }
 
-  strong {
-    margin-right: 10px;
+  strong { // Styles the bold label
+    margin-right: 10px; // Adds space after the label
   }
 }
 
-.page__taxonomy-item {
-  display: inline-block;
-  margin-right: 5px;
-  margin-bottom: 8px;
-  padding: 5px 10px;
-  text-decoration: none;
-  border: 1px solid var(--global-border-color);
-  border-radius: $border-radius;
+.page__taxonomy-item { // Styles each tag or category
+  display: inline-block; // Lets items sit side by side while accepting spacing
+  margin-right: 5px; // Adds space to the right of each item
+  margin-bottom: 8px; // Adds space below each item
+  padding: 5px 10px; // Adds 5px of inner space above and below, 10px at the sides
+  text-decoration: none; // Removes the underline
+  border: 1px solid var(--global-border-color); // Draws a thin border around the item
+  border-radius: $border-radius; // Rounds the corners
 
-  &:hover {
-    text-decoration: none;
-    color: var(--global-link-color-hover);
+  &:hover { // Applies while the pointer is over an item
+    text-decoration: none; // Keeps the item without an underline
+    color: var(--global-link-color-hover); // Changes the text to the link hover color
   }
 }
 
@@ -323,94 +323,94 @@
    Comments
    ========================================================================== */
 
-.page__comments {
-  @include full();
+.page__comments { // Styles the comments section
+  @include full(); // Makes it span the full width
 }
 
-.page__comments-title {
-  margin-top: 2rem;
-  margin-bottom: 10px;
-  padding-top: 2rem;
-  font-size: $type-size-6;
-  border-top: 1px solid var(--global-border-color);
-  text-transform: uppercase;
+.page__comments-title { // Styles the comments heading
+  margin-top: 2rem; // Adds space above the heading's border
+  margin-bottom: 10px; // Adds space below the heading
+  padding-top: 2rem; // Adds space between the border and the text
+  font-size: $type-size-6; // Uses size 6 from the type scale
+  border-top: 1px solid var(--global-border-color); // Draws a thin dividing line above the heading
+  text-transform: uppercase; // Displays the text in capitals
 }
 
-.page__comments-form {
-  padding: 1em;
-  background: var(--global-border-color);
-  transition: $global-transition;
+.page__comments-form { // Styles the comment form
+  padding: 1em; // Adds inner space on all sides
+  background: var(--global-border-color); // Fills the background with the theme's border color
+  transition: $global-transition; // Animates style changes using the theme's standard transition
 
-  &.disabled {
+  &.disabled { // Applies when the form has the "disabled" class
     input,
     button,
     textarea,
-    label {
-      pointer-events: none;
-      cursor: not-allowed;
-      filter: alpha(opacity=65);
-      box-shadow: none;
-      opacity: 0.65;
+    label { // Targets the form's fields, buttons and labels
+      pointer-events: none; // Stops them responding to mouse or touch
+      cursor: not-allowed; // Requests a "not allowed" cursor (pointer-events: none usually prevents it showing)
+      filter: alpha(opacity=65); // Sets 65% opacity in old Internet Explorer
+      box-shadow: none; // Removes any shadow
+      opacity: 0.65; // Fades them to 65% opacity so they look disabled
     }
   }
 }
 
-.comment {
-  @include clearfix();
-  margin: 1em 0;
+.comment { // Styles a single comment
+  @include clearfix(); // Makes the comment wrap around its floated parts
+  margin: 1em 0; // Adds space above and below, none at the sides
 
-  &:not(:last-child) {
-    border-bottom: 1px solid var(--global-border-color);
+  &:not(:last-child) { // Applies to every comment that is not the last child
+    border-bottom: 1px solid var(--global-border-color); // Draws a dividing line below it
   }
 }
 
-.comment__avatar-wrapper {
-  float: left;
-  width: 60px;
-  height: 60px;
+.comment__avatar-wrapper { // Styles the box that holds the commenter's picture
+  float: left; // Places the box on the left
+  width: 60px; // Sets its width
+  height: 60px; // Sets its height
 
-  @include breakpoint($large) {
-    width: 100px;
-    height: 100px;
+  @include breakpoint($large) { // Applies only on large screens and up
+    width: 100px; // Widens the box
+    height: 100px; // Makes the box taller
   }
 }
 
-.comment__avatar {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
+.comment__avatar { // Styles the commenter's picture
+  width: 40px; // Sets the picture's width
+  height: 40px; // Sets the picture's height
+  border-radius: 50%; // Makes the picture circular
 
-  @include breakpoint($large) {
-    width: 80px;
-    height: 80px;
-    padding: 5px;
-    border: 1px solid var(--global-border-color);
+  @include breakpoint($large) { // Applies only on large screens and up
+    width: 80px; // Enlarges the width
+    height: 80px; // Enlarges the height
+    padding: 5px; // Adds a gap between the picture and its border
+    border: 1px solid var(--global-border-color); // Draws a thin border around the picture
   }
 }
 
-.comment__content-wrapper {
-  float: right;
-  width: calc(100% - 60px);
+.comment__content-wrapper { // Styles the box that holds the comment text
+  float: right; // Places the box on the right
+  width: calc(100% - 60px); // Fills the width left over after the 60px avatar box
 
-  @include breakpoint($large) {
-    width: calc(100% - 100px);
+  @include breakpoint($large) { // Applies only on large screens and up
+    width: calc(100% - 100px); // Fills the width left over after the 100px avatar box
   }
 }
 
-.comment__author {
-  margin: 0;
+.comment__author { // Styles the commenter's name
+  margin: 0; // Removes margins
 
-  a {
-    text-decoration: none;
+  a { // Styles a link on the name
+    text-decoration: none; // Removes the underline
   }
 }
 
-.comment__date {
-  @extend .page__meta;
-  margin: 0;
+.comment__date { // Styles the comment's date
+  @extend .page__meta; // Reuses all the styles of .page__meta
+  margin: 0; // Removes margins
 
-  a {
-    text-decoration: none;
+  a { // Styles a link on the date
+    text-decoration: none; // Removes the underline
   }
 }
 
@@ -419,25 +419,39 @@
    Related
    ========================================================================== */
 
-.page__related {
-  margin-top: 2em;
-  padding-top: 1em;
-  border-top: 1px solid var(--global-border-color);
-  @include clearfix();
-  float: left;
+.page__related { // Styles the related posts section
+  margin-top: 2em; // Adds space above the section
+  padding-top: 1em; // Adds space between the top border and the content
+  border-top: 1px solid var(--global-border-color); // Draws a thin dividing line above the section
+  @include clearfix(); // Makes the section wrap around floated children
+  float: left; // Floats the section to the left
 
-  @include breakpoint($large) {
-    @include pre(2.5 of 12);
+  @include breakpoint($large) { // Applies only on large screens and up
+    @include pre(2.5 of 12); // Adds empty space 2.5 grid columns wide before the section
   }
 
-  a {
-    color: inherit;
-    text-decoration: none;
+  a { // Styles links in the section
+    color: inherit; // Uses the surrounding text color
+    text-decoration: none; // Removes the underline
   }
 }
 
-.page__related-title {
-  margin-bottom: 10px;
-  font-size: $type-size-6;
-  text-transform: uppercase;
+.page__related-title { // Styles the related posts heading
+  margin-bottom: 10px; // Adds space below the heading
+  font-size: $type-size-6; // Uses size 6 from the type scale
+  text-transform: uppercase; // Displays the text in capitals
+}
+
+.entry-header { // Styles an entry's header row (title and date)
+  display: flex; // Lays out the children with flexbox, in a row
+  justify-content: space-between; // Pushes the children to opposite ends
+  align-items: baseline; // Lines up their text baselines
+  flex-wrap: wrap;   // date drops below on narrow screens
+  gap: 0 1em; // No space between wrapped rows, 1em between items side by side
+}
+
+.entry-date { // Styles the entry's date
+  margin-left: auto; // Pushes the date to the right, even after wrapping
+  font-style: italic; // Italicizes the date
+  white-space: nowrap; // Keeps the date on one line
 }

@@ -34,3 +34,14 @@ My research interests are in **galactic dynamics and gravitation**, using analyt
 - Extracted parameters for 45 gamma-ray bursts detected by both the GBM and LAT instruments since September 2020.
 - Identified 19 significant bursts (test statistic > 20).
 - Ran likelihood analyses and plotted light curves for the 4 significant bursts with the highest fluence.
+
+
+# Talks
+
+
+## [Selection of the Silicon Sensor Thickness for the Phase-2 Upgrade of the CMS Outer Tracker](/talks/2024-08-01-lhc-physics-school)
+
+*Student presentation, 13th School on LHC Physics, National Centre for Physics, Islamabad · Aug 2024*
+
+- Presented why the CMS Outer Tracker needs new sensors for the High-Luminosity LHC upgrade, focusing on the 2S and PS modules used in its outer and inner regions.
+- Discussed the measurement procedures and results behind the choice between 290 µm and 240 µm thick silicon sensors.

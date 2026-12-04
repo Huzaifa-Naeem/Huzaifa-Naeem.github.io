@@ -12,24 +12,26 @@
 #- title: "Portfolio"
 #  url: /portfolio/
 #
+# - title: "Talks"
+#    url: /talks/  
+
+#- title: "Blog Posts"
+#    url: /year-archive/
 #
 #
 
 main:
+  - title: "Education"
+    url: /education/
+
   - title: "Research"
-    url: /research/  
-  
-  - title: "Talks"
-    url: /talks/    
+    url: /research/    
 
   - title: "Teaching"
     url: /teaching/    
     
-  - title: "Blog Posts"
-    url: /year-archive/
-    
   - title: "CV"
     url: /cv/
     
-  - title: "Guide"
+  - title: "Site Guide"
     url: /markdown/

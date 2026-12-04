@@ -14,6 +14,8 @@ redirect_from:
 
 [Download my full CV (PDF)](/files/CV_Muhammad_Huzaifa_Naeem.pdf)
 
+[Download CV](/files/CV_Muhammad_Huzaifa_Naeem.pdf){: .btn}
+
 Education
 ======
 * **MSc Mathematical and Theoretical Physics**, University of Oxford (Lady Margaret Hall), 2025 – 2026
@@ -61,57 +63,3 @@ Skills
 * **Programming:** Python (NumPy, SciPy, Matplotlib, Galpy, Pygame), C, MATLAB, ROOT, VBA, LaTeX
 * **Software:** Mathematica, LabVIEW, HNSKY, VS Code, PyCharm, Microsoft Office, Adobe Creative Cloud
 
-
-Education
-======
-* Ph.D in Version Control Theory, GitHub University, 2018 (expected)
-* M.S. in Jekyll, GitHub University, 2014
-* B.S. in GitHub, GitHub University, 2012
-
-Work experience
-======
-* Spring 2024: Academic Pages Collaborator
-  * GitHub University
-  * Duties includes: Updates and improvements to template
-  * Supervisor: The Users
-
-* Fall 2015: Research Assistant
-  * GitHub University
-  * Duties included: Merging pull requests
-  * Supervisor: Professor Hub
-
-* Summer 2015: Research Assistant
-  * GitHub University
-  * Duties included: Tagging issues
-  * Supervisor: Professor Git
-  
-Skills
-======
-* Skill 1
-* Skill 2
-  * Sub-skill 2.1
-  * Sub-skill 2.2
-  * Sub-skill 2.3
-* Skill 3
-
-Publications
-======
-  <ul>{% for post in site.publications reversed %}
-    {% include archive-single-cv.html %}
-  {% endfor %}</ul>
-  
-Talks
-======
-  <ul>{% for post in site.talks reversed %}
-    {% include archive-single-talk-cv.html  %}
-  {% endfor %}</ul>
-  
-Teaching
-======
-  <ul>{% for post in site.teaching reversed %}
-    {% include archive-single-cv.html %}
-  {% endfor %}</ul>
-  
-Service and leadership
-======
-* Currently signed in to 43 different slack teams

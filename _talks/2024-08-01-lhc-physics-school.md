@@ -1,7 +1,7 @@
 ---
 title: "Selection of the Silicon Sensor Thickness for the Phase-2 Upgrade of the CMS Outer Tracker"
 collection: talks
-type: "Student presentation"
+type: "Student Presentation"
 permalink: /talks/2024-08-01-lhc-physics-school
 venue: "13th School on LHC Physics, National Centre for Physics"
 date: 2024-08-01
