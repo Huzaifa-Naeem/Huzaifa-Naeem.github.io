@@ -21,7 +21,7 @@ author_profile: true # Whether to show your picture
 ## National University of Sciences and Technology
 
 <div class="entry-header">
-  <strong>Bachelor of Science in Mathematical and Theoretical Physics</strong>
+  <strong>Bachelor of Science in Physics</strong>
   <span class="entry-date">Oct 2020 – Jun 2024</span>
 </div>
 
