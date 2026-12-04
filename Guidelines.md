@@ -19,22 +19,31 @@ Open http://localhost:4000. Save a file, wait a few seconds and refresh. Press `
 
 ## 4. Submit the Changes to Github
 
-Save progress locally as often as you like:
+When the preview looks right, check which branch you were in,
+
+```powershell
+git branch --show-current
+```
+If it says draft, 
 
 ```powershell
 git add -A
 git commit -m "work in progress"
-```
-
-When the preview looks right:
-
-```powershell
 git status                      # commit anything still listed first
 git switch master
 git pull
 git merge --squash draft        # combines all your draft work
 git status                      # check which files will be submitted
 git commit -m "Update website"
+git push origin master
+```
+If it says master, 
+
+```powershell
+git add -A
+git status
+git commit -m "Update website"
+git pull
 git push origin master
 ```
 
@@ -126,19 +135,26 @@ When the preview looks right, check which branch you were in,
 ```powershell
 git branch --show-current
 ```
+If it says draft, 
 
 ```powershell
 git add -A
 git commit -m "work in progress"
-```
-
-```powershell
 git status                      # commit anything still listed first
 git switch master
 git pull
 git merge --squash draft        # combines all your draft work
 git status                      # check which files will be submitted
 git commit -m "Update website"
+git push origin master
+```
+If it says master, 
+
+```powershell
+git add -A
+git status
+git commit -m "Update website"
+git pull
 git push origin master
 ```
 
