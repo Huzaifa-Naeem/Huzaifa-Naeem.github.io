@@ -143,7 +143,8 @@ oxford/nust heading colour for each university
         <img src="/images/cms-campus.png" alt="Main Building, Crescent Model School, Lahore">
       </dialog>
       <figcaption>
-        Main Building, CMS, Lahore
+        Main Building, CMS, Lahore<br>
+        <small>Photo: TokiSixskins, via Wikimedia Commons</small>
       </figcaption>
     </figure>
   </article>
