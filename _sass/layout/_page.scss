@@ -455,3 +455,129 @@
   font-style: italic; // Italicizes the date
   white-space: nowrap; // Keeps the date on one line
 }
+
+/* Education page
+   .edu-t       whole page wrapper
+   .edu-side    left column (years, logo)
+   .edu-years   years
+   .edu-logo    logo, 96 x 96
+   .edu-main    details column
+   .edu-degree  degree title
+   .edu-meta    college and dates
+   .edu-photo   campus photo, 260 x 200
+   .oxford/.nust  heading colours
+*/
+// Hides the theme's own page title, only on the page containing .edu-t
+.archive:has(.edu-t) > .page__title { display: none; }
+
+.edu-t {                                   // Wrapper for the whole education page
+  --oxford: #002147;                       // Oxford Blue heading colour
+  --nust: #00548E;                         // NUST Blue heading colour
+  --gcl: #5b0007;                         // GCL Maroon Heading colour
+  --cms: #144521;                         // CMS Forest Green Heading colour
+  --muted: #4c525c;                        // Grey for secondary text
+  padding: 0px 0px;                        // No extra space inside the wrapper
+  line-height: normal;                     // Tighter, font-default line spacing
+
+  h1, h2, h3 { padding: 0; border: 0; line-height: normal; }  // Removes theme spacing and lines from headings
+  h1 { margin: 0 0 20px; font-size: 32px; }  // Page title, with 40px space below, margin is specfied by (1) three arguments :top, left and right, bottom, or (2) four arguments: top, right, bottom, left (clockwise)
+  h2 { margin: 0 0 10px; font-size: 24px; }         // University names
+  h3 { margin: 20px 0 6px; font-size: 18px; }  // Subheadings (Scholarships, Awards)
+  .oxford { color: var(--oxford); }          // Applies Oxford colour
+  .nust   { color: var(--nust); }            // Applies NUST colour
+  .gcl    { color: var(--gcl); }             // Applies GCL colour
+  .cms    { color: var(--cms); }            // Applies CMS colour
+
+  article {                                // One block per university
+    display: flex;                         // Places its columns side by side
+    flex-wrap: wrap;                       // Lets items move to a new row
+    gap: 16px;                             // Space between columns and rows
+    padding: 16px 0;                       // Space above and below the content
+    border-top: 0.1px solid var(--global-text-color);  // Divider line in the text colour
+  }
+  // Lines between entries only: partial, centred and grey
+  article + article {
+    border-top: 0;
+    background: linear-gradient(var(--muted), var(--muted)) top center / 80% 1px no-repeat;
+  }
+
+  ul { margin: 0; padding-left: 20px; font-size: 18px; line-height: 1.5; }  // Bullet lists: indent, size, line spacing
+  li { margin: 0; }                        // No extra gap between bullets
+
+  .edu-side   { flex: 0 0 auto; }         // Left column, fixed at 160px
+  .edu-years {
+    width: 96px;
+    margin-top: 8px;
+    text-align: center;
+    white-space: nowrap;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: bold;
+  } // Years below the logo
+  .edu-logo   { display: block; width: 96px; height: 96px; object-fit: contain; }  // Logo, shown whole without stretching
+  .edu-main   { flex: 1 1 360px; }         // Details column: starts at 360px, can grow or shrink
+  .edu-degree { font-size: 20px; font-weight: 700; }      // Degree title in bold
+  .edu-meta   { font-size: 17px; color: var(--muted); }   // College and dates
+
+  .edu-photo {                  // Box holding the campus photo and its caption
+  display: block;             // Stacks the caption under the photo (overrides the theme's figure style)
+  flex: 0 0 260px;            // Fixed 260px wide: doesn't grow or shrink
+  margin: 0 0 0 auto;         // No top, right or bottom space; auto left space pushes it to the right
+
+    img {                       // thumbnail
+  display: block;
+  width: 260px;
+  height: 300px;
+  margin: 0;                // removes the theme's space under figure images
+  object-fit: cover;
+  object-position: top;
+}
+
+    figcaption {                // The caption below the photo
+      margin-top: 10px;          // Space between photo and caption
+      font-size: 14px;          // Smaller text than the details
+      font-style: italic;       // Slanted text
+      text-align: center;       // Centres the caption under the photo
+    }
+
+    button {                    // frame around the thumbnail
+      display: block;
+      overflow: hidden;         // trims the zoomed image
+      border-radius: 8px;
+      padding: 0;
+      margin: 0;
+      border: 0;
+      background: none;
+      cursor: pointer;
+      transition: transform 0.2s;
+      &:hover { transform: scale(1.03); }  // hover now enlarges the whole frame
+    }
+
+    dialog {                  // the pop-up
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+
+      &::backdrop { background: rgba(0, 0, 0, 0.85); cursor: pointer;}  // dims the page
+
+      img {                   // full photo, fitted to the screen
+        width: auto;
+        height: auto;
+        max-width: 90vw;
+        max-height: 90vh;
+        &:hover { transform: none; }
+      }
+    }
+  }
+}
+
+
+// Replaces the colours when dark mode is on
+html[data-theme="dark"] .edu-t {
+  --oxford: #8fb0e3;                       // Lighter Oxford Blue
+  --nust: #5db5e8;                         // Lighter NUST Blue
+  --gcl: #c95561;                          // Lighter Maroon for GCL
+  --cms: #6fbf80;                          // Lighter Forest Green for CMS
+  --muted: #a9b0bd;                        // Light grey for secondary text
+}
