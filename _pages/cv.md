@@ -3,16 +3,13 @@ layout: archive
 title: "CV"
 permalink: /cv/
 author_profile: true
+published: true
 redirect_from:
   - /resume
 ---
 
-{% include base_path %}
-
 
 {% include base_path %}
-
-[Download my full CV (PDF)](/files/CV_Muhammad_Huzaifa_Naeem.pdf)
 
 [Download CV](/files/CV_Muhammad_Huzaifa_Naeem.pdf){: .btn}
 
@@ -21,10 +18,9 @@ Education
 * **MSc Mathematical and Theoretical Physics**, University of Oxford (Lady Margaret Hall), 2025 – 2026
   * Oxford Pakistan Programme Graduate Scholarship and GREAT Scholarship
 * **BS Physics** (Theoretical and Mathematical Physics), National University of Sciences and Technology, Islamabad, 2020 – 2024
-  * CGPA 3.99 / 4.00
-  * President's Gold Medal, Rector's Gold Medal, Best Community Service Student Award
+  * President's Gold Medal, Rector's Gold Medal, Best Community Service Student Award, Best Project at Open House.
 
-Research experience
+Research Experience
 ======
 * **MSc Dissertation**, University of Oxford, 2025 – 2026, with Prof. James Binney FRS
   * *Warp Dynamics and Corrugation Waves in Self-Gravitating Razor-Thin Discs*
@@ -35,7 +31,7 @@ Research experience
 * **Research Intern**, Space and Astrophysics Research Lab, NCGSA, Aug – Sep 2023, with Dr. Saeeda Sajjad
   * *Data Analysis of Gamma-Ray Bursts Observed by the Fermi Space Telescope*
 
-Teaching experience
+Teaching Experience
 ======
 * **Physics Tutor**, Gongteng Oxbridge Summer Camp, Wycliffe Hall, Oxford, Aug 2026
 * **Teaching Intern**, Siddeeq Public School, Rawalpindi, May – Aug 2025
@@ -46,15 +42,15 @@ Talks
     {% include archive-single-talk-cv.html  %}
   {% endfor %}</ul>
 
-Awards and honours
+Awards and Honours
 ======
 * Oxford Pakistan Programme Graduate Scholarship and GREAT Scholarship (University of Oxford & British Council), 2025
 * Winner, Space Ambassador Contest, World Space Week 2023 (SUPARCO), 2024
 * Winner, National Physics Talent Contest; member of the Pakistan team for the 51st International Physics Olympiad, 2020
 
-Leadership and service
+Extracurriculars
 ======
-* **Participant**, Oxford Edge Challenges, Feb – Apr 2026: closed-loop adaptive systems for mental health
+* **Participant**, Oxford Edge Challenges, Feb – Apr 2026: Closed-loop Adaptive Systems for Mental Health
 * **Intern**, Khwarizmi Science Society, Mar – May 2025: Urdu Science Vocabulary Project (800+ terms)
 * **President**, NUST Physics and Astronomy Society, 2023 – 2024
 

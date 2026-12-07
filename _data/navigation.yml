@@ -18,6 +18,8 @@
 #- title: "Blog Posts"
 #    url: /year-archive/
 #
+# - title: "Teaching"
+#    url: /teaching/  
 #
 
 main:
@@ -25,10 +27,7 @@ main:
     url: /education/
 
   - title: "Research"
-    url: /research/    
-
-  - title: "Teaching"
-    url: /teaching/    
+    url: /research/      
     
   - title: "CV"
     url: /cv/

@@ -546,7 +546,7 @@ html[data-theme="dark"] .res-t {
   article:first-of-type { border-top: 0.1px solid var(--global-text-color); }  // Line under the page title
 
   .edu-side  { flex: 0 0 auto; }
-  .edu-years { width: 96px; margin-top: 8px; text-align: center; white-space: nowrap; font-size: 18px; font-weight: bold; }  // Years below the logo
+  .edu-years { width: 96px; margin-top: 12px; text-align: center; white-space: normal; font-size: 14px; font-weight: bold; }  // Years below the logo, white-space: nowrap means no wrapping, font-size: 18px for same size as h3
   .edu-logo  { display: block; width: 96px; height: 96px; object-fit: contain; }
   .edu-main  { flex: 1 1 360px; }
 
@@ -555,6 +555,8 @@ html[data-theme="dark"] .res-t {
     margin-left: auto;                     // Pushes the photo to the right
     button img { display: block; width: 260px; height: 300px; margin: 0; object-fit: cover; object-position: top; }
   }
+
+  .edu-dissertation a {color: inherit; text-decoration: none;}
 }
 
 /* Research page only */

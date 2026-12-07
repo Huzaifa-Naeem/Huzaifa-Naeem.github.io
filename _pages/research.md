@@ -73,7 +73,7 @@ oxford/nust  heading colour for each institution
       <img src="/images/dissertation-title.jpg" alt="Dissertation cover">
     </dialog>
   </div>
-  <div class="res-body">
+  <div class="res-body" id="dissertation">
     <h2>Warp Dynamics and Corrugation Waves in Self-Gravitating Razor-Thin Discs</h2>
     <div class="res-degree">MSc Dissertation</div>
     <div class="res-meta">University of Oxford · Oct 2025 – Jun 2026</div>
@@ -134,7 +134,7 @@ oxford/nust  heading colour for each institution
       <img src="/images/fyp-title.jpg" alt="Final year project thesis cover">
     </dialog>
   </div>
-  <div class="res-body">
+  <div class="res-body" id="fyp">
     <h2>Gravitomagnetic Contributions to the Flattening of Rotation Curves</h2>
     <div class="res-degree">Final Year Project</div>
     <div class="res-meta">NUST · Sep 2023 – Jun 2024</div>
@@ -214,6 +214,28 @@ oxford/nust  heading colour for each institution
     <ul>
       <li>Presented the need for new sensors in the CMS Outer Tracker for the High Luminosity upgrade, focusing on the 2S and PS sensors used in the outer and inner regions.</li>
       <li>Discussed the measurement procedures and results that facilitated the choice between the 290 µm and the 240 µm thick silicon sensors.</li>
+    </ul>
+  </div>
+</article>
+<div class="res-theme">Teaching</div>
+<article class="res-entry">
+  <div class="res-body">
+    <h2><a href="/teaching/2026-oxbridge-summer-camp">Physics Tutor</a></h2>
+    <div class="res-degree">Gongteng Oxbridge Summer Camp, Wycliffe Hall, University of Oxford</div>
+    <div class="res-meta">Aug 2026</div>
+    <ul>
+      <li>Taught at a summer camp organized at the University of Oxford, where I explained <strong>the Cosmic Distance Ladder</strong> to students, designed hands-on activities, and led a stargazing session.</li>
+    </ul>
+  </div>
+</article>
+<article class="res-entry">
+  <div class="res-body">
+    <h2><a href="/teaching/2025-siddeeq-public-school">Teaching Intern</a></h2>
+    <div class="res-degree">Siddeeq Public School, Rawalpindi, Pakistan</div>
+    <div class="res-meta">May - Aug 2025</div>
+    <ul>
+      <li>Worked as a physics tutor at the senior elementary school level (Grade 8) and taught over 100 students.</li>
+      <li>Designed lesson plans and assignments and conducted discussions to improve critical thinking skills, resulting in an average <strong>8% improvement</strong> in grades over 4 months.</li>
     </ul>
   </div>
 </article>

@@ -28,12 +28,18 @@ oxford/nust heading colour for each university
     <div class="edu-main">
       <h2 class="oxford">University of Oxford</h2>
       <div class="edu-degree">Master of Science in Mathematical and Theoretical Physics</div>
-      <div class="edu-meta">Lady Margaret Hall · Oct 2025 – Jun 2026</div>
+      <div class="edu-meta">College: Lady Margaret Hall · Oct 2025 – June 2026</div>
       <h3>Scholarships:</h3>
       <ul>
         <li>Oxford Pakistan Programme Graduate Scholarship</li>
         <li>British Council’s GREAT Scholarship</li>
       </ul>
+      <h3>Dissertation:</h3>
+      <div class="edu-dissertation">
+        <a href="/research/#dissertation">
+        Warp Dynamics and Corrugation Waves in Self-Gravitating Razor-Thin Discs.
+        </a>
+        </div>
     </div>
     <figure class="edu-photo">
       <button type="button" onclick="this.nextElementSibling.showModal()">
@@ -54,7 +60,7 @@ oxford/nust heading colour for each university
     <div class="edu-main">
       <h2 class="nust">National University of Sciences and Technology</h2>
       <div class="edu-degree">Bachelor of Science in Physics</div>
-      <div class="edu-meta">Oct 2020 – Jun 2024</div>
+      <div class="edu-meta">Theoretical and Mathematical Physics · Oct 2020 – Jun 2024</div>
       <h3>Honors:</h3>
       <ul>
         <li>President’s Gold Medal</li>
@@ -68,6 +74,12 @@ oxford/nust heading colour for each university
         <li> Merit-based Financial Assistance</li>
         <li>Punjab Benevolent Fund Educational Scholarship</li>
       </ul>
+      <h3>Final Year Project (FYP):</h3>
+      <div class="edu-dissertation">
+      <a href="/research/#fyp">
+        Gravitomagnetic Contributions to the Flattening of Rotation Curves.
+      </a>
+      </div>
     </div>
     <figure class="edu-photo">
       <button type="button" onclick="this.nextElementSibling.showModal()">
@@ -92,7 +104,7 @@ oxford/nust heading colour for each university
     <div class="edu-main">
       <h2 class="gcl">Government College Lahore</h2>
       <div class="edu-degree">Higher Secondary School Certificate</div>
-      <div class="edu-meta">Sept 2018 – Sept 2020</div>
+      <div class="edu-meta">Pre-Engineering Group · Sept 2018 – Sept 2020</div>
       <h3>Honors:</h3>
       <ul>
         <li>1st Position Award</li>
@@ -125,7 +137,7 @@ oxford/nust heading colour for each university
     <div class="edu-main">
       <h2 class="cms">Crescent Model Higher Secondary School</h2>
       <div class="edu-degree">Secondary School Certificate</div>
-      <div class="edu-meta">Mar 2016 – July 2018</div>
+      <div class="edu-meta">Science Group · Mar 2016 – July 2018</div>
       <h3>Scholarships:</h3>
       <ul>
         <li>Merit Scholarship</li>

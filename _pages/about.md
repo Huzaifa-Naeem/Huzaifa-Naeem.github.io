@@ -22,7 +22,7 @@ My work so far spans galactic dynamics, gravitomagnetism, and gamma-ray burst da
 
 ## Teaching & Outreach
 
-I enjoy explaining physics. I have taught at an Oxbridge summer camp in Oxford, tutored more than 100 school students in Rawalpindi, and helped translate over 800 scientific terms into Urdu for the Khwarizmi Science Society. As President of the NUST Physics and Astronomy Society, I led the team that won SUPARCO's Space Ambassador Contest during World Space Week 2023. More on the [Teaching](/teaching/) page.
+I enjoy explaining physics. I have taught at an Oxbridge summer camp in Oxford, tutored more than 100 school students in Rawalpindi, and helped translate over 800 scientific terms into Urdu for the Khwarizmi Science Society. As President of the NUST Physics and Astronomy Society, I led the team that won SUPARCO's Space Ambassador Contest during World Space Week 2023.
 
 ## Project Amnesia
 
