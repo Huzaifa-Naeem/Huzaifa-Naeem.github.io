@@ -581,3 +581,59 @@ html[data-theme="dark"] .edu-t {
   --cms: #6fbf80;                          // Lighter Forest Green for CMS
   --muted: #a9b0bd;                        // Light grey for secondary text
 }
+
+
+/* Research page (class list is in _pages/research.md) */
+.res-t {                                    // Wrapper for the whole research page
+  --accent: #002147;                        // Heading colour (Oxford blue) in light mode
+  --muted: #4c525c;                         // Grey for secondary text and dividers
+  line-height: normal;                      // Tighter, font-default line spacing
+
+  .res-theme {                              // Theme heading, e.g. "Galactic dynamics"
+    margin: 36px 0 0;                       // 36px above, none at the sides or below
+    padding-bottom: 6px;                    // Space between the text and its line
+    border-bottom: 1px solid var(--global-border-color);  // Thin line under the heading
+    font-size: 14px;                        // Small text
+    font-weight: 600;                       // Semi-bold
+    letter-spacing: 0.08em;                 // Slightly spread-out letters
+    text-transform: uppercase;              // Shows the text in capitals
+    color: var(--muted);                    // Grey
+  }
+
+  .res-entry {                              // One project
+    display: flex;                          // Places date, details and figure side by side
+    flex-wrap: wrap;                        // Lets items drop to a new row on narrow screens
+    gap: 8px 15px;                          // 8px between rows, 28px between columns
+    padding: 24px 0;                        // Space above and below each project
+    & + .res-entry {                        // Applies only to a project that follows another
+      background: linear-gradient(var(--muted), var(--muted)) top center / 50% 1px no-repeat;  // Short grey line: centred at the top, 50% wide, 1px thick
+    }
+  }
+
+  .res-when { flex: 0 0 80px; font-style: normal; color: var(--muted); font-size: 18px; }  // Dates column: fixed 130px, italic, grey
+  .res-body { flex: 1 1 340px; }            // Details column: starts at 340px, grows to fill space
+
+  h2 { margin: 0 0 6px; padding: 0; border: 0; font-size: 20px; line-height: 1.25; color: var(--accent); }  // Project title: no theme spacing or line, 6px below, blue
+  .res-meta { font-size: 17px; color: var(--muted); }  // Type, institution and supervisor line, grey
+  ul { margin: 12px 0 0; padding-left: 20px; font-size: 18px; line-height: 1.5; }  // Bullet list: 12px above, indented, comfortable line spacing
+  li { margin-bottom: 6px; }                // Space between bullets
+
+  .res-photo {                              // Figure on the right
+    flex: 0 0 240px;                        // Fixed 240px wide: doesn't grow or shrink
+    margin: 0 0 0 auto;                     // Auto left margin pushes it to the right
+    img { display: block; width: auto; height: 170px; margin: 0; object-fit: cover; border-radius: 8px; }  // Image: fixed size, no gap underneath, cropped to fit, rounded corners
+    figcaption { margin-top: 6px; font-size: 14px; font-style: italic; text-align: center; color: var(--muted); }  // Caption: small, italic, centred, grey
+  }
+
+  .res-links {                              // Row of link buttons
+    display: flex;                          // Places the buttons side by side
+    gap: 10px;                              // Space between buttons
+    margin-top: 14px;                       // Space above the row
+    a { padding: 4px 14px; border: 1px solid var(--global-border-color); border-radius: 6px; font-size: 15px; color: var(--accent); text-decoration: none; }  // Button: padding, thin border, rounded corners, blue text, no underline
+  }
+}
+
+html[data-theme="dark"] .res-t {            // Applies only when dark mode is on
+  --accent: #8fb0e3;                        // Lighter blue for headings on black
+  --muted: #a9b0bd;                         // Lighter grey for secondary text
+}

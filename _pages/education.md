@@ -144,7 +144,7 @@ oxford/nust heading colour for each university
       </dialog>
       <figcaption>
         Main Building, CMS, Lahore<br>
-        <small>Photo: TokiSixskins, via Wikimedia Commons</small>
+        <small>Photo: TokiSixskins, via Wikimedia Commons, enhanced by Gemini 3 Flash Image</small>
       </figcaption>
     </figure>
   </article>
