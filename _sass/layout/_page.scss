@@ -543,7 +543,7 @@ html[data-theme="dark"] .res-t {
 
 /* Education page only */
 .edu-t {
-  article:first-of-type { border-top: 0.1px solid var(--global-text-color); }  // Line under the page title
+  //article:first-of-type { border-top: 0.1px solid var(--global-text-color); }  // Line under the page title
 
   .edu-side  { flex: 0 0 auto; }
   .edu-years { width: 96px; margin-top: 12px; text-align: center; white-space: normal; font-size: 14px; font-weight: bold; }  // Years below the logo, white-space: nowrap means no wrapping, font-size: 18px for same size as h3

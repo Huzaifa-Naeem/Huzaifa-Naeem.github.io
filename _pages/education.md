@@ -149,7 +149,7 @@ oxford/nust heading colour for each university
     </div>
     <figure class="edu-photo">
       <button type="button" onclick="this.nextElementSibling.showModal()">
-        <img src="/images/cms-campus.png" alt="View Main Building, Crescent Model School" style="object-position: center top; transform: scale(1.2); transform-origin: 45% 30%;">
+        <img src="/images/cms-campus.png" alt="View Main Building, Crescent Model School" style="object-position: center top; transform: scale(1.1); transform-origin: 5% 30%;">
       </button>
       <dialog onclick="this.close()">
         <img src="/images/cms-campus.png" alt="Main Building, Crescent Model School, Lahore">
